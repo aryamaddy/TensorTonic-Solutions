@@ -1,17 +1,16 @@
-import math
+import numpy as np
 
 def cosine_similarity(a: list, b: list) -> float:
     """
     Returns the cosine similarity as a Python float.
     """
-    dot =0.0 
-    square_a=0.0
-    square_b=0.0
-    for i in range(len(a)):
-        dot+=a[i]*b[i]
-        square_a+=a[i]*a[i]
-        square_b+=b[i]*b[i]
-    if square_a==0 or square_b==0:
+    a = np.array(a, dtype=float)
+    b = np.array(b, dtype=float)
+    
+    norm_a = np.linalg.norm(a)
+    norm_b = np.linalg.norm(b)
+    
+    if norm_a == 0 or norm_b == 0:
         return 0.0
-    return dot/(math.sqrt(square_a)*math.sqrt(square_b))
-    pass
+        
+    return float(np.dot(a, b) / (norm_a * norm_b))
