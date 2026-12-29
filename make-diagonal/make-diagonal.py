@@ -8,8 +8,8 @@ def make_diagonal(v: list) -> np.ndarray:
     values =np.array(v)
     n=values.size
     matrix=np.zeros((n,n),dtype= values.dtype)
-    for i in range (n):
-        matrix[i,i]=values[i]
-    return matrix 
+    i=np.arange(n)
+    matrix[i,i]=values
+    return matrix
     
     pass
